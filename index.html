@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Priscilla... This Is for You 💔🌹</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f001a, #1a0033, #330066);
+      font-family: 'EB Garamond', serif;
+      color: #fffaf0;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .floaters { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .heart, .memory {
+      position: absolute;
+      opacity: 0.22;
+      animation: drift linear infinite;
+    }
+    .heart { font-size: 2.6rem; color: #ff758c; text-shadow: 0 0 18px #ff758c; }
+    .memory {
+      width: 65px; height: 85px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      transform: rotate(4deg);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.5);
+    }
+    @keyframes drift {
+      0% { transform: translateY(115vh) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.22; }
+      88% { opacity: 0.22; }
+      100% { transform: translateY(-35vh) rotate(1080deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      background: rgba(20, 0, 40, 0.45);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 36px;
+      padding: 3.2rem 2.2rem;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      box-shadow: 0 35px 90px rgba(0,0,0,0.75);
+    }
+
+    .emoji { font-size: 7rem; margin-bottom: 1.3rem; animation: softBeat 5s ease-in-out infinite; }
+    @keyframes softBeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.5rem;
+      color: #ff8cab;
+      margin-bottom: 1.6rem;
+      text-shadow: 0 5px 22px rgba(0,0,0,0.65);
+    }
+
+    .letter {
+      font-size: 1.38rem;
+      line-height: 1.95;
+      margin: 0 auto 2.8rem;
+      max-width: 94%;
+      font-style: italic;
+      color: #ffe4e9;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 4.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 1.1rem 3.8rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.65rem;
+      font-family: 'Parisienne', cursive;
+      cursor: pointer;
+      transition: all 0.45s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    }
+
+    #yes {
+      background: linear-gradient(45deg, #ff4d6d, #ff85a2, #ffb3c6);
+      color: white;
+    }
+    #yes:hover { transform: scale(1.09) translateY(-5px); box-shadow: 0 18px 45px rgba(255,77,109,0.55); }
+
+    #no {
+      background: rgba(140,140,140,0.3);
+      color: #e5e5e5;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    #no:hover { opacity: 0.65; transform: scale(0.94); }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #220022, #440044, #660066);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: white;
+      text-align: center;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 2s ease;
+      overflow-y: auto;
+      padding: 2.5rem 1.2rem;
+    }
+    .celebration.show { display: flex; opacity: 1; }
+
+    .celebration h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 7.5rem;
+      margin: 1.2rem 0 0.8rem;
+      text-shadow: 0 10px 40px rgba(0,0,0,0.7);
+    }
+
+    .videos {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 1.5rem 0 4rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      border: 3px solid rgba(255, 105, 180, 0.25);
+      background: rgba(0,0,0,0.4);
+    }
+
+    video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .music-note {
+      font-size: 1.3rem;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      max-width: 90%;
+    }
+
+    .final-note {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      margin: 2rem 0 4rem;
+      color: #ffd1dc;
+      text-shadow: 0 5px 18px rgba(0,0,0,0.6);
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="floaters"></div>
+
+  <div class="card">
+    <div class="emoji">💔🌹</div>
+    <h2>Priscilla...</h2>
+    <div class="letter">
+      Seven months have passed since you left, and the silence still echoes louder than anything.<br><br>
+
+      Last Valentine's Day — when we were still together — I couldn't give you anything. No flowers, no gift, no gesture worthy of how much you meant to me. I failed you then, and I've carried that regret every single day since.<br><br>
+
+      So this year, even though we're apart, I wanted to make it right in the only way I know how. I'm a tech guy, not a poet or a florist... but I poured my heart into building this little world for you. This page, these words, our memories captured in these videos — this is my Valentine's gift to you, Priscilla. The first real one I ever managed to give.<br><br>
+
+      I was the one who broke what we had. I hurt you, I took you for granted, I wasn't the man you deserved. I'm so truly, deeply sorry. These months alone forced me to look at myself — really look — and change. Not to win you back with promises, but because loving you taught me what love should actually look like.<br><br>
+
+      Those videos hold our laughter, our quiet nights, the way your eyes lit up when you looked at me... they're proof that what we had was real, and beautiful, and worth remembering.<br><br>
+
+      I don't know if you've unblocked me. I unblocked you months ago, hoping one day you'd see something from me and feel safe enough to respond — or at least know I'm still here, still loving you.<br><br>
+
+      If this touches even a small part of your heart... if any of those memories still feel warm to you... please reach out. Even just to say hello. No pressure, no expectations — just an open door from someone who will never stop wishing he could hold you again.<br><br>
+
+      Happy Valentine's Day, my love. You were, and always will be, my favorite person.
+    </div>
+
+    <div class="buttons">
+      <button id="no">Thank you for reading... 💔</button>
+      <button id="yes">This means something to me too... ❤️</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebrate">
+    <h1>Priscilla... thank you for this moment 💖</h1>
+
+    <p class="music-note">
+      The song "Helplessly" by Tatiana Manaois is playing softly in the background.<br>
+      Feel free to scroll slowly and let it finish — it's part of the feeling I wanted you to have.
+    </p>
+
+    <div class="videos">
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video1.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video2.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video3.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video4.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video5.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video6.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video7.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video8.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="video9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <p class="final-note">If your heart is whispering anything right now... I'm listening. Always. 🌹</p>
+
+    <audio id="bgMusic" loop>
+      <source src="helplessly.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    function createFloaters() {
+      const container = document.querySelector('.floaters');
+      const hearts = ['❤️', '💔', '🌹', '💞', '🕊️'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (14 + Math.random() * 22) + 's';
+        el.style.animationDelay = Math.random() * 12 + 's';
+        container.appendChild(el);
+      }
+      for (let i = 0; i < 7; i++) {
+        const mem = document.createElement('div');
+        mem.className = 'memory';
+        mem.style.left = Math.random() * 100 + 'vw';
+        mem.style.animationDuration = (18 + Math.random() * 28) + 's';
+        mem.style.animationDelay = Math.random() * 15 + 's';
+        container.appendChild(mem);
+      }
+    }
+    createFloaters();
+
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const bgMusic = document.getElementById('bgMusic');
+
+    noBtn.addEventListener('click', () => {
+      noBtn.style.opacity = '0';
+      noBtn.style.transition = 'opacity 2s ease';
+      setTimeout(() => { noBtn.style.display = 'none'; }, 2000);
+    });
+
+    yesBtn.addEventListener('click', () => {
+      document.querySelector('.card').style.display = 'none';
+      document.getElementById('celebrate').classList.add('show');
+      
+      bgMusic.volume = 0.35;
+      bgMusic.play().catch(() => {});
+    });
+
+    document.addEventListener('touchstart', () => {
+      if (!bgMusic.playing && document.getElementById('celebrate').classList.contains('show')) {
+        bgMusic.play().catch(() => {});
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
